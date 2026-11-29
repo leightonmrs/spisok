@@ -505,14 +505,22 @@ form.addEventListener("submit", (event) => {
 
   const author = authorField.value.trim();
   const type = typeField.value;
+  const book = { title, author, type, status: "to-read" };
+  const matchKey = bookMatchKey(book);
   let savedBooks;
   try {
     savedBooks = loadBooks();
+    if (savedBooks.some((entry) => bookMatchKey(entry) === matchKey)) {
+      if (!window.confirm(`Книга «${title}» с таким автором уже есть. Добавить ещё одну запись?`)) {
+        return;
+      }
+      savedBooks = loadBooks();
+    }
   } catch {
     status.textContent = "Не удалось загрузить список.";
     return;
   }
-  if (saveBooks([...savedBooks, { title, author, type, status: "to-read" }])) {
+  if (saveBooks([...savedBooks, book])) {
     form.reset();
     renderBooks();
     status.textContent = `Книга «${title}» добавлена.`;
