@@ -126,22 +126,22 @@ function addTypeControl(item, book, index) {
 function addRatingControl(item, book, index) {
   const rating = document.createElement("select");
   rating.setAttribute("aria-label", `Оценка книги «${book.title}»`);
-  const placeholder = new Option("Не оценено", "");
-  placeholder.disabled = true;
-  rating.add(placeholder);
+  rating.add(new Option("Не оценено", ""));
   for (let score = 1; score <= 5; score++) {
     rating.add(new Option(`${score} из 5`, String(score)));
   }
 
   rating.value = String(getRating(book) ?? "");
   rating.addEventListener("change", () => {
-    const score = Number(rating.value);
-    if (!Number.isInteger(score) || score < 1 || score > 5) {
+    const score = rating.value === "" ? null : Number(rating.value);
+    if (score !== null && (!Number.isInteger(score) || score < 1 || score > 5)) {
       return;
     }
     if (updateBook(index, { rating: score })) {
       const updatedRating = renderBooks(index);
-      const message = `Оценка книги «${book.title}» сохранена.`;
+      const message = score === null
+        ? `Оценка книги «${book.title}» снята.`
+        : `Оценка книги «${book.title}» сохранена.`;
       if (updatedRating) {
         status.textContent = message;
         updatedRating.focus();
