@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="scheme-light bg-surface font-body text-on-surface">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,13 +10,58 @@
     @import "tailwindcss/theme.css" layer(theme);
     @import "tailwindcss/utilities.css" layer(utilities);
 
-    @theme { }
+    @theme {
+      --color-primary: #7c203a;
+      --color-on-primary: #ffffff;
+      --color-primary-container: #f5dce4;
+      --color-on-primary-container: #3b1020;
+      --color-surface: #faf7f0;
+      --color-surface-container: #fffdf8;
+      --color-on-surface: #211c1b;
+      --color-on-surface-variant: #554842;
+      --color-outline: #766960;
+      --color-outline-variant: #d8c9bd;
+      --color-spine-orange: #c46038;
+      --color-spine-blue: #315574;
+      --color-spine-green: #397257;
+      --color-spine-detail: rgb(255 255 255 / 45%);
+
+      --font-body: system-ui, sans-serif;
+      --text-display: clamp(2rem, 6.8vw, 4.5rem);
+      --text-display--line-height: 1.02;
+      --tracking-display: -0.045em;
+      --text-headline: 1.5rem;
+      --text-title: 1.125rem;
+      --text-body: 1rem;
+      --text-label: 0.875rem;
+
+      --radius-extra-small: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-extra-large: 28px;
+
+      --shadow-level-1: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
+      --shadow-level-2: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+    }
   </style>
   <script src="script.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1>Хочу прочитать</h1>
+<body class="mx-auto my-0 max-w-[58rem] p-[clamp(1rem,4vw,2.5rem)]">
+  <header class="mb-4 grid min-h-32 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-0 border-b border-outline-variant min-[52rem]:min-h-48">
+    <h1 class="m-0 py-4 text-display font-extrabold tracking-display">Хочу прочитать</h1>
+    <div
+      aria-hidden="true"
+      class="flex items-end gap-2 self-end pr-8 pl-2 min-[52rem]:gap-4 min-[52rem]:pr-16 min-[52rem]:pl-8
+             [&>span]:relative [&>span]:w-4 [&>span]:origin-bottom-right [&>span]:rounded-t-extra-small
+             min-[52rem]:[&>span]:w-8
+             [&>span]:before:absolute [&>span]:before:inset-x-1 [&>span]:before:top-2 [&>span]:before:h-px [&>span]:before:bg-spine-detail"
+    >
+      <span class="h-12 rotate-[18deg] bg-spine-orange min-[52rem]:h-22"></span>
+      <span class="h-16 rotate-[12deg] bg-spine-blue min-[52rem]:h-28"></span>
+      <span class="h-20 rotate-[16deg] bg-spine-green min-[52rem]:h-32"></span>
+      <span class="h-24 rotate-[10deg] bg-primary min-[52rem]:h-36"></span>
+    </div>
   </header>
   <main>
     <form id="book-form" class="panel">
