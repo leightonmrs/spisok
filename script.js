@@ -163,7 +163,7 @@ function addRatingControl(item, book, index) {
 function addMoveButton(item, book, index, label, destination, sectionName) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "bg-primary-container text-body text-on-primary-container hover:bg-primary-container-hover";
+  button.className = "text-body";
   button.textContent = label;
   button.setAttribute("aria-label", `${label} книгу «${book.title}»`);
   button.addEventListener("click", () => {
@@ -178,7 +178,7 @@ function addMoveButton(item, book, index, label, destination, sectionName) {
 function addDeleteButton(card, book, index) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "delete-book bg-primary-container text-title text-on-primary-container hover:bg-primary-container-hover";
+  button.className = "delete-book text-title";
   button.textContent = "×";
   button.setAttribute("aria-label", `Удалить книгу «${book.title}»`);
   button.addEventListener("click", () => {
@@ -200,7 +200,11 @@ function addDeleteButton(card, book, index) {
   card.append(button);
 }
 
-const spineColors = { "to-read": "bg-primary", reading: "bg-spine-green", read: "bg-spine-ochre" };
+const bookColors = {
+  "to-read": "[--book-color:var(--color-primary)]",
+  reading: "[--book-color:var(--color-spine-green)]",
+  read: "[--book-color:var(--color-spine-ochre)]",
+};
 
 function setBookCardExpanded(spine, expanded) {
   spine.setAttribute("aria-expanded", String(expanded));
@@ -256,16 +260,16 @@ function renderBooks(focusedIndex, control = "rating") {
   let focusedControl;
   for (const { book, index, key, score } of visibleBooks) {
     const item = document.createElement("li");
-    item.className = "grid justify-items-start gap-2 py-4 wrap-anywhere first:pt-0 last:pb-0 not-first:border-t not-first:border-outline-variant";
+    item.className = `grid justify-items-start gap-2 py-4 wrap-anywhere first:pt-0 last:pb-0 not-first:border-t not-first:border-outline-variant ${bookColors[key] ?? bookColors["to-read"]}`;
     const heading = document.createElement("button");
     const card = document.createElement("div");
     card.id = `book-card-${index}`;
-    card.className = "w-full justify-items-start gap-2 rounded-medium border border-outline-variant bg-surface px-4 py-2 [&:not([hidden])]:grid";
+    card.className = "w-full justify-items-start gap-2 rounded-medium border border-outline-variant bg-surface px-4 py-2 [&:not([hidden])]:grid [&_button]:bg-(--book-color) [&_button]:text-on-spine [&_button]:hover:bg-[color-mix(in_srgb,var(--book-color)_88%,var(--color-on-surface))]";
     card.hidden = index !== focusedIndex || control === "spine";
     heading.type = "button";
     heading.setAttribute("aria-controls", card.id);
     heading.setAttribute("aria-expanded", String(!card.hidden));
-    heading.className = `book-heading relative grid w-full gap-2 text-start before:absolute before:inset-y-2 before:start-0 before:w-1 before:bg-spine-detail text-on-spine shadow-level-1 motion-safe:transition-transform motion-safe:aria-expanded:translate-x-1 ${spineColors[key] ?? "bg-primary"}`;
+    heading.className = "book-heading relative grid w-full gap-2 bg-(--book-color) text-start before:absolute before:inset-y-2 before:start-0 before:w-1 before:bg-spine-detail text-on-spine shadow-level-1 motion-safe:transition-transform motion-safe:aria-expanded:translate-x-1";
     heading.addEventListener("click", () => {
       const previouslyOpen = shelves.querySelector('.book-heading[aria-expanded="true"]');
       if (previouslyOpen) {
