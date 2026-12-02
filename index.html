@@ -12,8 +12,10 @@
 
     @theme {
       --color-primary: #7c203a;
+      --color-primary-hover: #65162d;
       --color-on-primary: #ffffff;
       --color-primary-container: #f5dce4;
+      --color-primary-container-hover: #eac2d0;
       --color-on-primary-container: #3b1020;
       --color-surface: #faf7f0;
       --color-surface-container: #fffdf8;
@@ -63,7 +65,9 @@
       <span class="h-24 rotate-[10deg] bg-primary min-[52rem]:h-36"></span>
     </div>
   </header>
-  <main>
+  <main class="[&_button]:min-h-11 [&_button]:min-w-11 [&_button]:max-w-full [&_button]:cursor-pointer
+               [&_button]:rounded-small [&_button]:border [&_button]:border-primary [&_button]:px-3 [&_button]:py-2 [&_button]:font-body
+               [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-primary">
     <form id="book-form" class="panel grid gap-2 min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]">
       <label for="title">Название</label>
       <input id="title" name="title" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" required>
@@ -76,9 +80,9 @@
         <option value="ebook">Электронная книга</option>
         <option value="audio">Аудиокнига</option>
       </select>
-      <button type="submit">Добавить</button>
+      <button type="submit" class="mt-2 justify-self-start bg-primary text-body text-on-primary hover:bg-primary-hover">Добавить</button>
     </form>
-    <p id="status" class="my-3 wrap-anywhere" role="status"></p>
+    <p id="status" class="my-3 wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" role="status"></p>
 
     <form id="view-options" class="panel view-options mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] items-end gap-2 min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-label="Фильтры и сортировка">
       <div class="grid gap-2">
@@ -119,7 +123,7 @@
           <option value="status">По статусу</option>
         </select>
       </div>
-      <button type="reset">Сбросить</button>
+      <button type="reset" class="mt-2 justify-self-start bg-primary-container text-body text-on-primary-container hover:bg-primary-container-hover">Сбросить</button>
     </form>
     <p id="no-results" class="panel min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)] text-on-surface-variant" role="status" hidden>По выбранным фильтрам книг нет</p>
 
@@ -142,8 +146,8 @@
     </div>
     <section class="panel backup mt-4 min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-labelledby="backup-heading">
       <h2 id="backup-heading" class="m-0 mb-4 text-headline font-bold tracking-tight" hidden>Резервная копия</h2>
-      <button type="button" id="download-backup">Скачать копию</button>
-      <button type="button" id="choose-backup">Выбрать копию</button>
+      <button type="button" id="download-backup" class="mb-2 bg-primary-container text-body text-on-primary-container hover:bg-primary-container-hover">Скачать копию</button>
+      <button type="button" id="choose-backup" class="mb-2 bg-primary-container text-body text-on-primary-container hover:bg-primary-container-hover">Выбрать копию</button>
       <label for="backup-file" hidden>Файл резервной копии</label>
       <input type="file" id="backup-file" accept=".json,application/json" hidden>
       <p id="backup-preview" class="my-2 wrap-anywhere" role="status" hidden></p>
@@ -152,8 +156,8 @@
         <p>Отметьте записи, которые хотите добавить.</p>
         <div id="backup-match-options"></div>
       </fieldset>
-      <button type="button" id="add-from-backup" hidden>Добавить из копии</button>
-      <button type="button" id="replace-from-backup" hidden>Заменить список</button>
+      <button type="button" id="add-from-backup" class="mb-2 bg-primary text-body text-on-primary hover:bg-primary-hover" hidden>Добавить из копии</button>
+      <button type="button" id="replace-from-backup" class="mb-2 bg-primary-container text-body text-on-primary-container hover:bg-primary-container-hover" hidden>Заменить список</button>
     </section>
   </main>
   <footer>
@@ -165,7 +169,7 @@
         <li>Отмечайте, какие книги вы читаете и какие уже прочитали.</li>
         <li>Ставьте прочитанным книгам от 1 до 5 звёзд.</li>
       </ul>
-      <a class="mt-2 inline-flex min-h-11 items-center text-primary" href="https://github.com/leightonmrs/spisok" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a>
+      <a class="mt-2 inline-flex min-h-11 items-center text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://github.com/leightonmrs/spisok" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a>
     </section>
   </footer>
 </body>

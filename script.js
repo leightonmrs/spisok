@@ -163,6 +163,7 @@ function addRatingControl(item, book, index) {
 function addMoveButton(item, book, index, label, destination, sectionName) {
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "bg-primary-container text-body text-on-primary-container hover:bg-primary-container-hover";
   button.textContent = label;
   button.setAttribute("aria-label", `${label} книгу «${book.title}»`);
   button.addEventListener("click", () => {
@@ -177,7 +178,7 @@ function addMoveButton(item, book, index, label, destination, sectionName) {
 function addDeleteButton(heading, book, index) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "delete-book";
+  button.className = "delete-book bg-primary-container text-title text-on-primary-container hover:bg-primary-container-hover";
   button.textContent = "×";
   button.setAttribute("aria-label", `Удалить книгу «${book.title}»`);
   button.addEventListener("click", () => {
