@@ -94,8 +94,11 @@ function announce(message) {
   status.focus();
 }
 
+const bookFieldClasses = "min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
 function addTypeControl(item, book, index) {
   const select = document.createElement("select");
+  select.className = bookFieldClasses;
   select.setAttribute("aria-label", `Тип книги «${book.title}»`);
   const unspecified = new Option("Тип не указан", "");
   unspecified.disabled = true;
@@ -125,6 +128,7 @@ function addTypeControl(item, book, index) {
 
 function addRatingControl(item, book, index) {
   const rating = document.createElement("select");
+  rating.className = bookFieldClasses;
   rating.setAttribute("aria-label", `Оценка книги «${book.title}»`);
   rating.add(new Option("Не оценено", ""));
   for (let score = 1; score <= 5; score++) {
@@ -356,12 +360,15 @@ function showBackupMatches(matches) {
     const book = previewBooks[index];
     const input = document.createElement("input");
     input.type = "checkbox";
+    input.className = "m-0 size-11 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
     input.checked = selected.has(index);
     const text = document.createElement("span");
+    text.className = "min-w-0";
     const section = document.getElementById(`${getBookStatus(book)}-heading`);
     text.textContent = [book.title, book.author, typeLabels.get(book.type), section.textContent]
       .filter(Boolean).join(" — ");
     const label = document.createElement("label");
+    label.className = "flex items-center gap-2 wrap-anywhere";
     label.append(input, text);
     backupMatchOptions.append(label);
     matchChoices.set(index, input);

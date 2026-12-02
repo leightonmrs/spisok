@@ -64,13 +64,13 @@
     </div>
   </header>
   <main>
-    <form id="book-form" class="panel">
+    <form id="book-form" class="panel grid gap-2 min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]">
       <label for="title">Название</label>
-      <input id="title" name="title" required>
+      <input id="title" name="title" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" required>
       <label for="author">Автор (необязательно)</label>
-      <input id="author" name="author">
+      <input id="author" name="author" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
       <label for="book-type">Тип</label>
-      <select id="book-type" name="type">
+      <select id="book-type" name="type" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         <option value="">Тип не указан</option>
         <option value="print">Печатная книга</option>
         <option value="ebook">Электронная книга</option>
@@ -78,19 +78,19 @@
       </select>
       <button type="submit">Добавить</button>
     </form>
-    <p id="status" role="status"></p>
+    <p id="status" class="my-3 wrap-anywhere" role="status"></p>
 
-    <form id="view-options" class="panel view-options" aria-label="Фильтры и сортировка">
-      <div>
+    <form id="view-options" class="panel view-options mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] items-end gap-2 min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-label="Фильтры и сортировка">
+      <div class="grid gap-2">
         <label for="filter-type">Тип</label>
-        <select id="filter-type">
+        <select id="filter-type" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <option value="">Все типы</option>
           <option value="unspecified">Не указан</option>
         </select>
       </div>
-      <div>
+      <div class="grid gap-2">
         <label for="filter-rating">Оценка</label>
-        <select id="filter-rating">
+        <select id="filter-rating" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <option value="">Все оценки</option>
           <option value="unrated">Не оценено</option>
           <option value="1">1</option>
@@ -100,18 +100,18 @@
           <option value="5">5</option>
         </select>
       </div>
-      <div>
+      <div class="grid gap-2">
         <label for="filter-status">Статус</label>
-        <select id="filter-status">
+        <select id="filter-status" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <option value="">Все статусы</option>
           <option value="to-read">Хочу прочитать</option>
           <option value="reading">Читаю</option>
           <option value="read">Прочитано</option>
         </select>
       </div>
-      <div>
+      <div class="grid gap-2">
         <label for="sort-books">Сортировка</label>
-        <select id="sort-books">
+        <select id="sort-books" class="min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <option value="">По добавлению</option>
           <option value="type">По типу</option>
           <option value="rating-desc">Сначала высокие оценки</option>
@@ -146,8 +146,8 @@
       <button type="button" id="choose-backup">Выбрать копию</button>
       <label for="backup-file" hidden>Файл резервной копии</label>
       <input type="file" id="backup-file" accept=".json,application/json" hidden>
-      <p id="backup-preview" role="status" hidden></p>
-      <fieldset id="backup-matches" hidden>
+      <p id="backup-preview" class="my-2 wrap-anywhere" role="status" hidden></p>
+      <fieldset id="backup-matches" class="m-0 mb-2 min-w-0 rounded-small border border-outline" hidden>
         <legend>Совпадения</legend>
         <p>Отметьте записи, которые хотите добавить.</p>
         <div id="backup-match-options"></div>
