@@ -198,6 +198,11 @@ function addDeleteButton(heading, book, index) {
 
 const spineColors = { "to-read": "bg-primary", reading: "bg-spine-green", read: "bg-spine-ochre" };
 
+function setBookCardExpanded(spine, expanded) {
+  spine.setAttribute("aria-expanded", String(expanded));
+  document.getElementById(spine.getAttribute("aria-controls")).hidden = !expanded;
+}
+
 function renderBooks(focusedIndex, control = "rating") {
   const selectedType = typeFilter.value;
   const selectedRating = ratingFilter.value;
@@ -248,17 +253,33 @@ function renderBooks(focusedIndex, control = "rating") {
   for (const { book, index, key, score } of visibleBooks) {
     const item = document.createElement("li");
     item.className = "grid justify-items-start gap-2 py-4 wrap-anywhere first:pt-0 last:pb-0 not-first:border-t not-first:border-outline-variant";
-    const heading = document.createElement("div");
-    heading.className = `book-heading grid w-full gap-2 rounded-small border-s-4 border-spine-detail px-4 py-2 font-spine text-on-spine shadow-level-1 ${spineColors[key] ?? "bg-primary"}`;
+    const heading = document.createElement("button");
+    const card = document.createElement("div");
+    card.id = `book-card-${index}`;
+    card.className = "w-full justify-items-start gap-2 rounded-medium border border-outline-variant bg-surface px-4 py-2 [&:not([hidden])]:grid";
+    card.hidden = index !== focusedIndex;
+    heading.type = "button";
+    heading.setAttribute("aria-controls", card.id);
+    heading.setAttribute("aria-expanded", String(!card.hidden));
+    heading.className = `book-heading relative grid w-full gap-2 text-start before:absolute before:inset-y-2 before:start-0 before:w-1 before:bg-spine-detail text-on-spine shadow-level-1 motion-safe:transition-transform motion-safe:aria-expanded:translate-x-1 ${spineColors[key] ?? "bg-primary"}`;
+    heading.addEventListener("click", () => {
+      const previouslyOpen = shelves.querySelector('.book-heading[aria-expanded="true"]');
+      if (previouslyOpen) {
+        setBookCardExpanded(previouslyOpen, false);
+      }
+      if (previouslyOpen !== heading) {
+        setBookCardExpanded(heading, true);
+      }
+    });
     const title = document.createElement("strong");
-    title.className = "text-title font-bold";
+    title.className = "font-spine text-title font-bold";
     title.textContent = book.title;
     heading.append(title);
     item.append(heading);
 
     if (book.author) {
-      const author = document.createElement("p");
-      author.className = "author m-0 text-body italic";
+      const author = document.createElement("span");
+      author.className = "author font-spine text-body italic";
       author.textContent = book.author;
       heading.append(author);
     }
@@ -270,26 +291,27 @@ function renderBooks(focusedIndex, control = "rating") {
       heading.append(spineRating);
     }
 
-    addDeleteButton(item, book, index);
-    const typeControl = addTypeControl(item, book, index);
+    item.append(card);
+    addDeleteButton(card, book, index);
+    const typeControl = addTypeControl(card, book, index);
     if (index === focusedIndex && control === "type") {
       focusedControl = typeControl;
     }
 
     if (key === "read") {
-      const rating = addRatingControl(item, book, index);
+      const rating = addRatingControl(card, book, index);
       if (index === focusedIndex && control === "rating") {
         focusedControl = rating;
       }
-      addMoveButton(item, book, index, "В раздел «Читаю»", "reading", "Читаю");
+      addMoveButton(card, book, index, "В раздел «Читаю»", "reading", "Читаю");
     } else {
       if (key !== "reading") {
-        addMoveButton(item, book, index, "Начать читать", "reading", "Читаю");
+        addMoveButton(card, book, index, "Начать читать", "reading", "Читаю");
       }
-      addMoveButton(item, book, index, "Отметить прочитанной", "read", "Прочитано");
+      addMoveButton(card, book, index, "Отметить прочитанной", "read", "Прочитано");
     }
     if (key !== "to-read") {
-      addMoveButton(item, book, index, "В раздел «Хочу прочитать»", "to-read", "Хочу прочитать");
+      addMoveButton(card, book, index, "В раздел «Хочу прочитать»", "to-read", "Хочу прочитать");
     }
     const { list } = sections.find((section) => section.key === key) ?? sections[0];
     list.append(item);
