@@ -240,9 +240,11 @@ function renderBooks(focusedIndex, control = "rating") {
   let focusedControl;
   for (const { book, index, key } of visibleBooks) {
     const item = document.createElement("li");
+    item.className = "grid justify-items-start gap-2 py-4 wrap-anywhere first:pt-0 last:pb-0 not-first:border-t not-first:border-outline-variant";
     const heading = document.createElement("div");
-    heading.className = "book-heading";
+    heading.className = "book-heading grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2";
     const title = document.createElement("strong");
+    title.className = "text-title font-bold text-on-surface";
     title.textContent = book.title;
     heading.append(title);
     addDeleteButton(heading, book, index);
@@ -250,7 +252,7 @@ function renderBooks(focusedIndex, control = "rating") {
 
     if (book.author) {
       const author = document.createElement("p");
-      author.className = "author";
+      author.className = "author m-0 text-on-surface-variant";
       author.textContent = book.author;
       item.append(author);
     }

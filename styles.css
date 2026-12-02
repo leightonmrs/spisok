@@ -2,13 +2,7 @@
   box-sizing: border-box;
 }
 
-h2 {
-  font-family: Georgia, serif;
-  margin: 0 0 1rem;
-  font-size: 1.5rem;
-}
-
-.panel {
+form.panel {
   min-width: 0;
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid #d9d0bf;
@@ -70,42 +64,6 @@ button:hover {
   gap: 0.5rem;
 }
 
-.shelves {
-  display: grid;
-  gap: 1rem;
-}
-
-.backup {
-  margin-top: 1rem;
-}
-
-.about {
-  margin-top: 1rem;
-}
-
-.about ul {
-  padding-inline-start: 1.25rem;
-  list-style: disc;
-}
-
-.about li {
-  display: list-item;
-  padding: 0;
-  border: 0;
-}
-
-.about li + li {
-  margin-top: 0.5rem;
-}
-
-.about a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 0.5rem;
-  color: #285643;
-}
-
 .backup button {
   margin-bottom: 0.5rem;
 }
@@ -135,47 +93,6 @@ button:hover {
   min-width: 0;
 }
 
-@media (min-width: 52rem) {
-  .shelves {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-li {
-  display: grid;
-  justify-items: start;
-  gap: 0.5rem;
-  padding: 1rem 0;
-  overflow-wrap: anywhere;
-}
-
-li + li {
-  border-top: 1px solid #d9d0bf;
-}
-
-li:first-child {
-  padding-top: 0;
-}
-
-li:last-child {
-  padding-bottom: 0;
-}
-
-.book-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
-}
-
 .delete-book {
   background: transparent;
   color: inherit;
@@ -184,9 +101,4 @@ li:last-child {
 
 .delete-book:hover {
   background: #f5f1e9;
-}
-
-.empty, .author {
-  color: #525e54;
-  margin: 0;
 }
