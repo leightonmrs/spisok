@@ -27,8 +27,12 @@
       --color-spine-blue: #315574;
       --color-spine-green: #397257;
       --color-spine-detail: rgb(255 255 255 / 45%);
+      --color-spine-ochre: #805726;
+      --color-shelf-wood: #b78354;
+      --color-on-spine: #fff7e8;
 
       --font-body: system-ui, sans-serif;
+      --font-spine: Georgia, serif;
       --text-display: clamp(2rem, 6.8vw, 4.5rem);
       --text-display--line-height: 1.02;
       --tracking-display: -0.045em;
@@ -127,18 +131,18 @@
     </form>
     <p id="no-results" class="panel min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)] text-on-surface-variant" role="status" hidden>По выбранным фильтрам книг нет</p>
 
-    <div class="shelves grid gap-4 min-[52rem]:grid-cols-3 min-[52rem]:items-start">
-      <section class="panel min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-labelledby="to-read-heading">
+    <div class="shelves grid gap-4 min-[52rem]:grid-cols-3">
+      <section class="panel min-w-0 rounded-large border border-outline-variant border-b-8 border-b-shelf-wood bg-surface-container p-[clamp(1rem,3vw,1.5rem)] shadow-level-1" aria-labelledby="to-read-heading">
         <h2 id="to-read-heading" class="m-0 mb-4 text-headline font-bold tracking-tight">Хочу прочитать</h2>
         <p id="to-read-empty" class="empty m-0 text-on-surface-variant">Список пока пуст.</p>
         <ul id="to-read" class="m-0 list-none p-0"></ul>
       </section>
-      <section class="panel min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-labelledby="reading-heading">
+      <section class="panel min-w-0 rounded-large border border-outline-variant border-b-8 border-b-shelf-wood bg-surface-container p-[clamp(1rem,3vw,1.5rem)] shadow-level-1" aria-labelledby="reading-heading">
         <h2 id="reading-heading" class="m-0 mb-4 text-headline font-bold tracking-tight">Читаю</h2>
         <p id="reading-empty" class="empty m-0 text-on-surface-variant">Пока нет начатых книг.</p>
         <ul id="reading" class="m-0 list-none p-0"></ul>
       </section>
-      <section class="panel min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-labelledby="read-heading">
+      <section class="panel min-w-0 rounded-large border border-outline-variant border-b-8 border-b-shelf-wood bg-surface-container p-[clamp(1rem,3vw,1.5rem)] shadow-level-1" aria-labelledby="read-heading">
         <h2 id="read-heading" class="m-0 mb-4 text-headline font-bold tracking-tight">Прочитано</h2>
         <p id="read-empty" class="empty m-0 text-on-surface-variant">Пока нет прочитанных книг.</p>
         <ul id="read" class="m-0 list-none p-0"></ul>

@@ -196,6 +196,8 @@ function addDeleteButton(heading, book, index) {
   heading.append(button);
 }
 
+const spineColors = { "to-read": "bg-primary", reading: "bg-spine-green", read: "bg-spine-ochre" };
+
 function renderBooks(focusedIndex, control = "rating") {
   const selectedType = typeFilter.value;
   const selectedRating = ratingFilter.value;
@@ -243,25 +245,32 @@ function renderBooks(focusedIndex, control = "rating") {
   }
 
   let focusedControl;
-  for (const { book, index, key } of visibleBooks) {
+  for (const { book, index, key, score } of visibleBooks) {
     const item = document.createElement("li");
     item.className = "grid justify-items-start gap-2 py-4 wrap-anywhere first:pt-0 last:pb-0 not-first:border-t not-first:border-outline-variant";
     const heading = document.createElement("div");
-    heading.className = "book-heading grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2";
+    heading.className = `book-heading grid w-full gap-2 rounded-small border-s-4 border-spine-detail px-4 py-2 font-spine text-on-spine shadow-level-1 ${spineColors[key] ?? "bg-primary"}`;
     const title = document.createElement("strong");
-    title.className = "text-title font-bold text-on-surface";
+    title.className = "text-title font-bold";
     title.textContent = book.title;
     heading.append(title);
-    addDeleteButton(heading, book, index);
     item.append(heading);
 
     if (book.author) {
       const author = document.createElement("p");
-      author.className = "author m-0 text-on-surface-variant";
+      author.className = "author m-0 text-body italic";
       author.textContent = book.author;
-      item.append(author);
+      heading.append(author);
     }
 
+    if (key === "read" && score !== null) {
+      const spineRating = document.createElement("span");
+      spineRating.className = "text-label";
+      spineRating.textContent = `★ ${score}/5`;
+      heading.append(spineRating);
+    }
+
+    addDeleteButton(item, book, index);
     const typeControl = addTypeControl(item, book, index);
     if (index === focusedIndex && control === "type") {
       focusedControl = typeControl;
