@@ -88,10 +88,10 @@ function getBookStatus(book) {
   return book.status ?? (book.read === true ? "read" : "to-read");
 }
 
-function announce(message) {
+function announce(message, focusTarget = status) {
   status.textContent = message;
   status.tabIndex = -1;
-  status.focus();
+  focusTarget.focus();
 }
 
 const bookFieldClasses = "min-h-11 min-w-11 max-w-full rounded-small border border-outline bg-surface px-3 py-2 font-body text-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -168,14 +168,14 @@ function addMoveButton(item, book, index, label, destination, sectionName) {
   button.setAttribute("aria-label", `${label} книгу «${book.title}»`);
   button.addEventListener("click", () => {
     if (updateBook(index, { status: destination })) {
-      renderBooks();
-      announce(`Книга «${book.title}» в разделе «${sectionName}».`);
+      const spine = renderBooks(index, "spine");
+      announce(`Книга «${book.title}» в разделе «${sectionName}».`, spine ?? statusFilter);
     }
   });
   item.append(button);
 }
 
-function addDeleteButton(heading, book, index) {
+function addDeleteButton(card, book, index) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "delete-book bg-primary-container text-title text-on-primary-container hover:bg-primary-container-hover";
@@ -189,11 +189,15 @@ function addDeleteButton(heading, book, index) {
     const updatedBooks = books.slice();
     updatedBooks.splice(index, 1);
     if (saveBooks(updatedBooks)) {
+      const previousSpines = [...shelves.querySelectorAll(".book-heading")];
+      const position = previousSpines.indexOf(card.previousElementSibling);
       renderBooks();
-      announce(`Книга «${book.title}» удалена.`);
+      const spines = shelves.querySelectorAll(".book-heading");
+      const nextSpine = spines[Math.min(position, spines.length - 1)];
+      announce(`Книга «${book.title}» удалена.`, nextSpine ?? titleField);
     }
   });
-  heading.append(button);
+  card.append(button);
 }
 
 const spineColors = { "to-read": "bg-primary", reading: "bg-spine-green", read: "bg-spine-ochre" };
@@ -257,7 +261,7 @@ function renderBooks(focusedIndex, control = "rating") {
     const card = document.createElement("div");
     card.id = `book-card-${index}`;
     card.className = "w-full justify-items-start gap-2 rounded-medium border border-outline-variant bg-surface px-4 py-2 [&:not([hidden])]:grid";
-    card.hidden = index !== focusedIndex;
+    card.hidden = index !== focusedIndex || control === "spine";
     heading.type = "button";
     heading.setAttribute("aria-controls", card.id);
     heading.setAttribute("aria-expanded", String(!card.hidden));
@@ -276,6 +280,9 @@ function renderBooks(focusedIndex, control = "rating") {
     title.textContent = book.title;
     heading.append(title);
     item.append(heading);
+    if (index === focusedIndex && control === "spine") {
+      focusedControl = heading;
+    }
 
     if (book.author) {
       const author = document.createElement("span");
