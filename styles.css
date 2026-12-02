@@ -99,6 +99,33 @@ button:hover {
   margin-top: 1rem;
 }
 
+.about {
+  margin-top: 1rem;
+}
+
+.about ul {
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.about li {
+  display: list-item;
+  padding: 0;
+  border: 0;
+}
+
+.about li + li {
+  margin-top: 0.5rem;
+}
+
+.about a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  color: #285643;
+}
+
 .backup button {
   margin-bottom: 0.5rem;
 }
