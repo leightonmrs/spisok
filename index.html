@@ -181,7 +181,7 @@
     </section>
     <section class="panel mt-4 min-w-0 rounded-large border border-outline-variant bg-surface-container p-[clamp(1rem,3vw,1.5rem)]" aria-labelledby="feedback-heading">
       <h2 id="feedback-heading" class="m-0 mb-4 text-headline font-bold tracking-tight">Обратная связь</h2>
-      <form id="feedback-form" class="grid gap-2 [&>:is(input,textarea)]:min-h-11
+      <form id="feedback-form" novalidate class="grid gap-2 [&>:is(input,textarea)]:min-h-11
                  [&>:is(input,textarea)]:min-w-0 [&>:is(input,textarea)]:max-w-full
                  [&>:is(input,textarea)]:rounded-small [&>:is(input,textarea)]:border [&>:is(input,textarea)]:border-outline
                  [&>:is(input,textarea)]:bg-surface [&>:is(input,textarea)]:px-3 [&>:is(input,textarea)]:py-2
@@ -189,8 +189,10 @@
                  [&>:focus-visible]:outline-2 [&>:focus-visible]:outline-offset-2 [&>:focus-visible]:outline-primary">
         <label for="feedback-name">Имя</label>
         <input type="text" id="feedback-name" autocomplete="name">
-        <label for="feedback-contact">E-mail/Номер</label>
-        <input type="text" id="feedback-contact">
+        <label for="feedback-email">E-mail</label>
+        <input type="email" id="feedback-email" autocomplete="email">
+        <label for="feedback-phone">Номер</label>
+        <input type="tel" id="feedback-phone" autocomplete="tel">
         <label for="feedback-message">Сообщение</label>
         <textarea id="feedback-message" rows="4" class="resize-y"></textarea>
         <button type="submit" class="mt-2 min-h-11 min-w-11 max-w-full cursor-pointer justify-self-start rounded-small border border-primary bg-primary px-3 py-2 font-body text-body text-on-primary hover:bg-primary-hover">Отправить</button>
