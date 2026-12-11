@@ -588,6 +588,16 @@ form.addEventListener("submit", (event) => {
   }
 });
 
+const feedbackForm = document.querySelector("#feedback-form");
+const feedbackStatus = document.querySelector("#feedback-status");
+
+// Очищает форму обратной связи и показывает подтверждение.
+feedbackForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  feedbackForm.reset();
+  feedbackStatus.textContent = "Спасибо, сообщение получено";
+});
+
 // Показывает приветствие по местному времени и случайный совет о чтении.
 function showGreeting() {
   const hour = new Date().getHours();
