@@ -588,4 +588,30 @@ form.addEventListener("submit", (event) => {
   }
 });
 
+// Показывает приветствие по местному времени и случайный совет о чтении.
+function showGreeting() {
+  const hour = new Date().getHours();
+  let greeting;
+  if (hour < 12) {
+    greeting = "Доброе утро";
+  } else if (hour < 18) {
+    greeting = "Добрый день";
+  } else {
+    greeting = "Добрый вечер";
+  }
+
+  const tips = [
+    "Начните с десяти страниц.",
+    "Запишите цитату, которую хочется запомнить.",
+    "Держите книгу под рукой.",
+    "Добавьте в список книгу, которую вам посоветовали.",
+    "Попробуйте книгу в новом для себя жанре.",
+  ];
+  const tipIndex = Math.floor(Math.random() * tips.length);
+
+  document.getElementById("greeting").textContent = greeting;
+  document.getElementById("reading-tip").textContent = `Совет дня: ${tips[tipIndex]}`;
+}
+
+showGreeting();
 renderBooks();

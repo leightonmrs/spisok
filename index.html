@@ -55,7 +55,11 @@
 </head>
 <body class="mx-auto my-0 max-w-[58rem] p-[clamp(1rem,4vw,2.5rem)]">
   <header class="mb-4 grid min-h-32 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-0 border-b border-outline-variant min-[52rem]:min-h-48">
-    <h1 class="m-0 py-4 text-display font-extrabold tracking-display">Хочу прочитать</h1>
+    <div class="min-w-0 py-4">
+      <h1 class="m-0 text-display font-extrabold tracking-display">Хочу прочитать</h1>
+      <p id="greeting" class="m-0 mt-2 text-title font-bold text-primary"></p>
+      <p id="reading-tip" class="m-0 mt-2 text-body text-on-surface-variant"></p>
+    </div>
     <div
       aria-hidden="true"
       class="flex items-end gap-2 self-end pr-8 pl-2 min-[52rem]:gap-4 min-[52rem]:pr-16 min-[52rem]:pl-8
