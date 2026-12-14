@@ -188,13 +188,17 @@
                  [&>:is(input,textarea)]:font-body [&>:is(input,textarea)]:text-body [&>:is(input,textarea)]:text-on-surface
                  [&>:focus-visible]:outline-2 [&>:focus-visible]:outline-offset-2 [&>:focus-visible]:outline-primary">
         <label for="feedback-name">Имя</label>
-        <input type="text" id="feedback-name" autocomplete="name">
+        <input type="text" id="feedback-name" autocomplete="name" aria-describedby="feedback-name-error">
+        <p id="feedback-name-error" class="m-0 text-primary" hidden></p>
         <label for="feedback-email">E-mail</label>
-        <input type="email" id="feedback-email" autocomplete="email">
+        <input type="email" id="feedback-email" autocomplete="email" aria-describedby="feedback-email-error">
+        <p id="feedback-email-error" class="m-0 text-primary" hidden></p>
         <label for="feedback-phone">Номер</label>
-        <input type="tel" id="feedback-phone" autocomplete="tel">
+        <input type="tel" id="feedback-phone" autocomplete="tel" aria-describedby="feedback-phone-error">
+        <p id="feedback-phone-error" class="m-0 text-primary" hidden></p>
         <label for="feedback-message">Сообщение</label>
-        <textarea id="feedback-message" rows="4" class="resize-y"></textarea>
+        <textarea id="feedback-message" rows="4" class="resize-y" aria-describedby="feedback-message-error"></textarea>
+        <p id="feedback-message-error" class="m-0 text-primary" hidden></p>
         <button type="submit" class="mt-2 min-h-11 min-w-11 max-w-full cursor-pointer justify-self-start rounded-small border border-primary bg-primary px-3 py-2 font-body text-body text-on-primary hover:bg-primary-hover">Отправить</button>
       </form>
       <p id="feedback-status" class="m-0 mt-2 text-primary empty:mt-0" role="status"></p>

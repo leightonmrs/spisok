@@ -590,12 +590,39 @@ form.addEventListener("submit", (event) => {
 
 const feedbackForm = document.querySelector("#feedback-form");
 const feedbackStatus = document.querySelector("#feedback-status");
+const feedbackFields = [
+  { field: document.querySelector("#feedback-name"), requiredMessage: "Введите имя." },
+  { field: document.querySelector("#feedback-email"), requiredMessage: "Введите E-mail." },
+  { field: document.querySelector("#feedback-phone"), requiredMessage: "Введите номер телефона." },
+  { field: document.querySelector("#feedback-message"), requiredMessage: "Введите сообщение." },
+];
 
-// Очищает форму обратной связи и показывает подтверждение.
+// Проверяет обязательные поля и показывает ошибки или подтверждение.
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  feedbackForm.reset();
-  feedbackStatus.textContent = "Спасибо, сообщение получено";
+
+  let firstInvalidField = null;
+  for (const { field, requiredMessage } of feedbackFields) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    if (field.value.trim() === "") {
+      error.textContent = requiredMessage;
+      error.hidden = false;
+      field.setAttribute("aria-invalid", "true");
+      firstInvalidField ??= field;
+    } else {
+      error.textContent = "";
+      error.hidden = true;
+      field.removeAttribute("aria-invalid");
+    }
+  }
+
+  if (firstInvalidField !== null) {
+    feedbackStatus.textContent = "";
+    firstInvalidField.focus();
+  } else {
+    feedbackForm.reset();
+    feedbackStatus.textContent = "Спасибо, сообщение получено";
+  }
 });
 
 // Показывает приветствие по местному времени и случайный совет о чтении.
