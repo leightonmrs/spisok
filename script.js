@@ -591,26 +591,58 @@ form.addEventListener("submit", (event) => {
 const feedbackForm = document.querySelector("#feedback-form");
 const feedbackStatus = document.querySelector("#feedback-status");
 const feedbackFields = [
-  { field: document.querySelector("#feedback-name"), requiredMessage: "Введите имя." },
-  { field: document.querySelector("#feedback-email"), requiredMessage: "Введите E-mail." },
-  { field: document.querySelector("#feedback-phone"), requiredMessage: "Введите номер телефона." },
-  { field: document.querySelector("#feedback-message"), requiredMessage: "Введите сообщение." },
+  {
+    field: document.querySelector("#feedback-name"),
+    requiredMessage: "Введите имя.",
+    invalidMessage: "Имя должно содержать от 2 до 100 символов.",
+    pattern: /^[\s\S]{2,100}$/u,
+  },
+  {
+    field: document.querySelector("#feedback-email"),
+    requiredMessage: "Введите E-mail.",
+    invalidMessage: "Введите корректный E-mail, например name@example.com.",
+    pattern: /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i,
+  },
+  {
+    field: document.querySelector("#feedback-phone"),
+    requiredMessage: "Введите номер телефона.",
+    invalidMessage: "Введите корректный номер телефона: от 7 до 15 цифр.",
+    pattern: /^\+?(?:[ ()-]*[0-9]){7,15}[ ()-]*$/,
+  },
+  {
+    field: document.querySelector("#feedback-message"),
+    requiredMessage: "Введите сообщение.",
+    invalidMessage: "Сообщение должно содержать от 10 до 2000 символов.",
+    pattern: /^[\s\S]{10,2000}$/u,
+  },
 ];
 
-// Проверяет обязательные поля и показывает ошибки или подтверждение.
+// Возвращает первую ошибку поля в порядке правил.
+function getFeedbackError(value, { requiredMessage, invalidMessage, pattern }) {
+  if (value === "") {
+    return requiredMessage;
+  } else if (!pattern.test(value)) {
+    return invalidMessage;
+  } else {
+    return "";
+  }
+}
+
+// Проверяет поля обратной связи и показывает ошибки или подтверждение.
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   let firstInvalidField = null;
-  for (const { field, requiredMessage } of feedbackFields) {
+  for (const rules of feedbackFields) {
+    const { field } = rules;
     const error = document.getElementById(field.getAttribute("aria-describedby"));
-    if (field.value.trim() === "") {
-      error.textContent = requiredMessage;
+    const message = getFeedbackError(field.value.trim(), rules);
+    error.textContent = message;
+    if (message !== "") {
       error.hidden = false;
       field.setAttribute("aria-invalid", "true");
       firstInvalidField ??= field;
     } else {
-      error.textContent = "";
       error.hidden = true;
       field.removeAttribute("aria-invalid");
     }
