@@ -628,23 +628,42 @@ function getFeedbackError(value, { requiredMessage, invalidMessage, pattern }) {
   }
 }
 
+// Проверяет поле и обновляет сообщение под ним.
+function validateFeedbackField(rules) {
+  const { field } = rules;
+  const error = document.getElementById(field.getAttribute("aria-describedby"));
+  const message = getFeedbackError(field.value.trim(), rules);
+  error.textContent = message;
+  error.hidden = message === "";
+
+  if (message !== "") {
+    field.setAttribute("aria-invalid", "true");
+  } else {
+    field.removeAttribute("aria-invalid");
+  }
+
+  return message === "";
+}
+
+for (const rules of feedbackFields) {
+  const { field } = rules;
+
+  // Повторно проверяет поле, пока под ним видна ошибка.
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") {
+      validateFeedbackField(rules);
+    }
+  });
+}
+
 // Проверяет поля обратной связи и показывает ошибки или подтверждение.
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   let firstInvalidField = null;
   for (const rules of feedbackFields) {
-    const { field } = rules;
-    const error = document.getElementById(field.getAttribute("aria-describedby"));
-    const message = getFeedbackError(field.value.trim(), rules);
-    error.textContent = message;
-    if (message !== "") {
-      error.hidden = false;
-      field.setAttribute("aria-invalid", "true");
-      firstInvalidField ??= field;
-    } else {
-      error.hidden = true;
-      field.removeAttribute("aria-invalid");
+    if (!validateFeedbackField(rules)) {
+      firstInvalidField ??= rules.field;
     }
   }
 
