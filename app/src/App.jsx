@@ -1,4 +1,5 @@
 import BookCard from './components/BookCard.jsx'
+import Header from './components/Header.jsx'
 
 const books = [
   {
@@ -31,9 +32,7 @@ const books = [
 export default function App() {
   return (
     <>
-      <header className="mb-4 border-b border-outline-variant py-4">
-        <h1 className="text-display font-extrabold tracking-display">Хочу прочитать на React</h1>
-      </header>
+      <Header title="Хочу прочитать на React" />
       <main>
         <ul className="grid list-none gap-4">
           {books.map((book) => (
