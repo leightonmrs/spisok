@@ -32,7 +32,7 @@ const books = [
 export default function App() {
   return (
     <>
-      <Header title="Хочу прочитать на React" />
+      <Header title="Хочу прочитать на React" subtitle="" />
       <main>
         <ul className="grid list-none gap-4">
           {books.map((book) => (
