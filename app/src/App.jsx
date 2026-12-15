@@ -19,6 +19,12 @@ const books = [
     author: 'Михаил Булгаков',
     rating: null,
   },
+  {
+    id: 'crime-and-punishment',
+    title: 'Преступление и наказание',
+    author: 'Фёдор Достоевский',
+    rating: null,
+  },
 ]
 
 // Показывает заголовок и список книг.
