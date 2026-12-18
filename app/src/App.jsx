@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import BookCard from './components/BookCard.jsx'
 import Header from './components/Header.jsx'
 
@@ -30,11 +31,26 @@ const books = [
 
 // Показывает заголовок и список книг.
 export default function App() {
+  const [isListVisible, setIsListVisible] = useState(true)
+
   return (
     <>
       <Header title="Хочу прочитать на React" subtitle="" />
       <main>
-        <ul className="grid list-none gap-4">
+        <button
+          type="button"
+          className="min-h-[44px] min-w-[44px] px-4"
+          aria-expanded={isListVisible}
+          aria-controls="book-list"
+          onClick={() => setIsListVisible(!isListVisible)}
+        >
+          {isListVisible ? 'Скрыть список' : 'Показать список'}
+        </button>
+        <ul
+          id="book-list"
+          hidden={!isListVisible}
+          className={isListVisible ? 'grid list-none gap-4' : undefined}
+        >
           {books.map((book) => (
             <BookCard
               key={book.id}
