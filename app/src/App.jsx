@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import BookCard from './components/BookCard.jsx'
+import BookForm from './components/BookForm.jsx'
 import Header from './components/Header.jsx'
 
-const books = [
+const initialBooks = [
   {
     id: 'little-prince',
     title: 'Маленький принц',
@@ -29,14 +30,23 @@ const books = [
   },
 ]
 
-// Показывает заголовок и список книг.
+// Показывает форму, счётчик и список книг.
 export default function App() {
+  const [books, setBooks] = useState(initialBooks)
   const [isListVisible, setIsListVisible] = useState(true)
+
+  // Добавляет книгу без оценки в конец списка.
+  function addBook({ title, author }) {
+    const book = { id: crypto.randomUUID(), title, author, rating: null }
+    setBooks((currentBooks) => [...currentBooks, book])
+  }
 
   return (
     <>
       <Header title="Хочу прочитать на React" subtitle="" />
       <main>
+        <BookForm onAdd={addBook} />
+        <p className="mt-4 text-body">Всего книг: {books.length}</p>
         <button
           type="button"
           className="min-h-[44px] min-w-[44px] px-4"
