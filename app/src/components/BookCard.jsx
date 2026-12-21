@@ -1,19 +1,17 @@
-// Показывает название, автора и оценку книги.
-export default function BookCard({ title, author, rating }) {
+import { Badge } from './ui/badge'
+
+const colors = { print: 'bg-primary', ebook: 'bg-teal-900', audio: 'bg-indigo-900' }
+
+// Показывает корешок и оценку прочитанной книги.
+export default function BookCard({ book, read }) {
+  const { title, author, type, rating } = book
+  const color = Object.hasOwn(colors, type) ? colors[type] : 'bg-stone-700'
+  const rated = Number.isInteger(rating) && rating >= 1 && rating <= 5
   return (
-    <li className="grid gap-2 rounded-medium border border-outline-variant bg-surface-container p-4 shadow-level-1 wrap-anywhere">
-      <h2 className="font-spine text-title font-bold text-primary">{title}</h2>
-      <p className="font-spine text-body italic text-on-surface-variant">{author}</p>
-      <p className="text-label text-primary">
-        {rating === null ? (
-          'Не оценено'
-        ) : (
-          <>
-            <span aria-hidden="true">{'★'.repeat(rating)}</span>
-            <span className="sr-only">Оценка {rating} из 5</span>
-          </>
-        )}
-      </p>
+    <li className={`flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1 rounded-lg px-4 py-2 font-spine text-white wrap-anywhere ${color}`}>
+      <span className="text-title font-bold">{title}</span>
+      {author && <span className="text-base italic">{author}</span>}
+      {read && <Badge className="ml-auto bg-surface text-on-surface">{rated ? `★ ${rating}/5` : 'Не оценено'}</Badge>}
     </li>
   )
 }
