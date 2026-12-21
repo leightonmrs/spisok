@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import Header from './Header'
 import BookForm from './BookForm'
+import BookFilters from './BookFilters'
+import { initialView, matchesView, statusOf, visibleBooks } from '@/lib/bookView'
 import Shelf from './Shelf'
 
 const shelves = [
@@ -45,12 +47,25 @@ export default function App() {
 
   const [expanded, setExpanded] = useState(null)
   const focusTarget = useRef(null)
-  const groups = shelves.map(shelf => ({
-    ...shelf,
-    books: list.books.filter(({ book }) =>
-      (book.status ?? (book.read === true ? 'read' : 'to-read')) === shelf.status
-    ),
-  }))
+  const [view, setView] = useState(initialView)
+  const visible = visibleBooks(list.books, view)
+  const filtering = Boolean(view.type || view.rating || view.status)
+  const noResults = filtering && visible.length === 0
+  const ordered = view.sort === 'status' ? [...shelves].reverse() : shelves
+  const groups = ordered
+    .filter(shelf => !view.status || view.status === shelf.status)
+    .map(shelf => ({
+      ...shelf,
+      empty: filtering ? 'Нет подходящих книг' : shelf.empty,
+      books: visible.filter(({ book }) => statusOf(book) === shelf.status),
+    }))
+
+  // При смене условий закрывает карточку и убирает прошлое уведомление.
+  function changeView(nextView) {
+    setView(nextView)
+    setExpanded(null)
+    setMessage('')
+  }
 
   // Возвращает фокус после перемещения корешка или удаления книги.
   useLayoutEffect(() => {
@@ -94,6 +109,9 @@ export default function App() {
     const error = saveBooks(books, message)
     if (error) {
       setMessage(error)
+    } else if (!matchesView(books.find(entry => entry.key === key).book, view)) {
+      setExpanded(null)
+      focusTarget.current = changes.status ? 'filter-status' : changes.type ? 'filter-type' : 'filter-rating'
     } else if (changes.status) {
       setExpanded(null)
       focusTarget.current = key
@@ -120,9 +138,11 @@ export default function App() {
       <Header />
       <main className="grid gap-4">
         <BookForm onAdd={addBook} />
+        <BookFilters shelves={shelves} view={view} onChange={changeView} />
+        {noResults && <p role="status">По выбранным фильтрам книг нет</p>}
         <p role="status" className="wrap-anywhere text-on-surface-variant empty:sr-only">{list.error || message}</p>
         {groups.map(group => (
-          <Shelf key={group.status} {...group} expanded={expanded} onExpand={setExpanded}
+          <Shelf key={group.status} {...group} empty={noResults ? null : group.empty} expanded={expanded} onExpand={setExpanded}
             onUpdate={updateBook} onDelete={deleteBook} />
         ))}
       </main>
