@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Header from './Header'
 import BookForm from './BookForm'
 import Shelf from './Shelf'
@@ -43,14 +43,35 @@ export default function App() {
   const [list, setList] = useState(loadList)
   const [message, setMessage] = useState('')
 
-  // Записывает новую книгу только если сохранённая версия не изменилась.
+  const [expanded, setExpanded] = useState(null)
+  const focusTarget = useRef(null)
+  const groups = shelves.map(shelf => ({
+    ...shelf,
+    books: list.books.filter(({ book }) =>
+      (book.status ?? (book.read === true ? 'read' : 'to-read')) === shelf.status
+    ),
+  }))
+
+  // Возвращает фокус после перемещения корешка или удаления книги.
+  useLayoutEffect(() => {
+    if (focusTarget.current) {
+      document.getElementById(focusTarget.current)?.focus()
+      focusTarget.current = null
+    }
+  }, [list])
+
+  // Проверяет совпадения перед добавлением.
   function addBook(book) {
     if (list.error) return list.error
     const duplicate = list.books.some(({ book: saved }) => matchKey(saved) === matchKey(book))
     if (duplicate && !window.confirm(`Книга «${book.title}» с таким автором уже есть. Добавить ещё одну запись?`)) {
       return 'Повторная запись не добавлена.'
     }
-    const books = [...list.books, withKey(book)]
+    return saveBooks([...list.books, withKey(book)], `Книга «${book.title}» добавлена.`)
+  }
+
+  // Сохраняет список, если другая вкладка не изменила его.
+  function saveBooks(books, message) {
     const source = JSON.stringify(books.map(entry => entry.book))
     try {
       if (localStorage.getItem('books') !== list.source) {
@@ -61,8 +82,37 @@ export default function App() {
       return 'Не удалось сохранить изменения.'
     }
     setList({ books, source })
-    setMessage(`Книга «${book.title}» добавлена.`)
+    setMessage(message)
     return ''
+  }
+
+  // Обновляет выбранную запись, сохраняя её ключ и остальные поля.
+  function updateBook(key, changes, message) {
+    const books = list.books.map(entry => entry.key === key
+      ? { ...entry, book: { ...entry.book, ...changes } }
+      : entry)
+    const error = saveBooks(books, message)
+    if (error) {
+      setMessage(error)
+    } else if (changes.status) {
+      setExpanded(null)
+      focusTarget.current = key
+    }
+  }
+
+  // Удаляет подтверждённую запись и выбирает соседний корешок по порядку полок.
+  function deleteBook(key, title) {
+    if (!window.confirm(`Удалить книгу «${title}»?`)) return
+    const books = list.books.filter(entry => entry.key !== key)
+    const error = saveBooks(books, `Книга «${title}» удалена.`)
+    if (error) {
+      setMessage(error)
+      return
+    }
+    const order = groups.flatMap(group => group.books)
+    const index = order.findIndex(entry => entry.key === key)
+    focusTarget.current = order[index + 1]?.key ?? order[index - 1]?.key ?? 'add-book'
+    setExpanded(null)
   }
 
   return (
@@ -71,10 +121,9 @@ export default function App() {
       <main className="grid gap-4">
         <BookForm onAdd={addBook} />
         <p role="status" className="wrap-anywhere text-on-surface-variant empty:sr-only">{list.error || message}</p>
-        {shelves.map(shelf => (
-          <Shelf key={shelf.status} {...shelf} books={list.books.filter(({ book }) =>
-            (book.status ?? (book.read === true ? 'read' : 'to-read')) === shelf.status
-          )} />
+        {groups.map(group => (
+          <Shelf key={group.status} {...group} expanded={expanded} onExpand={setExpanded}
+            onUpdate={updateBook} onDelete={deleteBook} />
         ))}
       </main>
     </>
