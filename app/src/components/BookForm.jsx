@@ -40,7 +40,7 @@ export default function BookForm({ onAdd }) {
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger asChild>
-        <Button id="add-book" className="min-h-11 justify-self-start px-4 text-base">Добавить книгу</Button>
+        <Button id="add-book" size="xl" className="justify-self-start">Добавить книгу</Button>
       </DialogTrigger>
       <DialogContent showCloseButton={false} aria-describedby={undefined}
         className="max-h-[90dvh] overflow-y-auto bg-surface-container">
