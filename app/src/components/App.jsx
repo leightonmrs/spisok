@@ -1,3 +1,4 @@
+import Footer from './Footer'
 import { useLayoutEffect, useRef, useState } from 'react'
 import Backup from './Backup'
 import { matchKey } from '@/lib/backup'
@@ -154,6 +155,7 @@ export default function App() {
         ))}
         <Backup list={list} shelves={shelves} onImport={importBooks} />
       </main>
+      <Footer />
     </>
   )
 }
