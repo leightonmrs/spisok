@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import Backup from './Backup'
+import { matchKey } from '@/lib/backup'
 import Header from './Header'
 import BookForm from './BookForm'
 import BookFilters from './BookFilters'
@@ -13,8 +15,9 @@ const shelves = [
 
 // Читает прежний список без изменений в хранилище.
 function loadList() {
+  let source
   try {
-    const source = localStorage.getItem('books')
+    source = localStorage.getItem('books')
     const entries = JSON.parse(source ?? '[]')
     if (Array.isArray(entries) && entries.every(isBook)) {
       return { source, books: entries.map(withKey) }
@@ -22,7 +25,7 @@ function loadList() {
   } catch {
     // При недоступном хранилище также запрещаем перезапись.
   }
-  return { books: [], error: 'Не удалось загрузить список. Проверьте данные и обновите страницу.' }
+  return { source, books: [], error: 'Не удалось загрузить список. Обновите страницу или восстановите копию.' }
 }
 
 // Проверяет поля, необходимые для показа и сравнения книг.
@@ -33,11 +36,6 @@ function isBook(book) {
 // Назначает ключ только для отображения, не меняя формат записи.
 function withKey(book) {
   return { key: crypto.randomUUID(), book }
-}
-
-// Сравнивает название и автора без учёта регистра и внешних пробелов.
-function matchKey(book) {
-  return JSON.stringify([book.title.trim(), (book.author ?? '').trim()]).toLocaleLowerCase('ru')
 }
 
 // Показывает полки и управляет списком.
@@ -101,6 +99,15 @@ export default function App() {
     return ''
   }
 
+  // Сохраняет импорт целиком и возвращает полки к обычному виду.
+  function importBooks(entries, replace) {
+    const imported = entries.map(withKey)
+    const books = replace ? imported : [...list.books, ...imported]
+    const error = saveBooks(books, '')
+    if (!error) changeView(initialView)
+    return error
+  }
+
   // Обновляет выбранную запись, сохраняя её ключ и остальные поля.
   function updateBook(key, changes, message) {
     const books = list.books.map(entry => entry.key === key
@@ -145,6 +152,7 @@ export default function App() {
           <Shelf key={group.status} {...group} empty={noResults ? null : group.empty} expanded={expanded} onExpand={setExpanded}
             onUpdate={updateBook} onDelete={deleteBook} />
         ))}
+        <Backup list={list} shelves={shelves} onImport={importBooks} />
       </main>
     </>
   )
